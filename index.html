@@ -1,0 +1,753 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HotelDine - Restaurant & Hotel Booking Platform</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        .hero-gradient {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        }
+        .card-hover {
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        .card-hover:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1);
+        }
+        .search-container {
+            backdrop-filter: blur(10px);
+            background: rgba(255, 255, 255, 0.95);
+        }
+    </style>
+</head>
+<body class="bg-gray-50">
+    <!-- Navigation -->
+    <nav class="bg-white shadow-lg sticky top-0 z-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16">
+                <div class="flex items-center">
+                    <h1 class="text-2xl font-bold text-purple-600">🏨 HotelDine</h1>
+                </div>
+                <div class="hidden md:flex items-center space-x-8">
+                    <a href="#" class="text-gray-700 hover:text-purple-600 transition-colors">Home</a>
+                    <a href="#" class="text-gray-700 hover:text-purple-600 transition-colors">Hotels</a>
+                    <a href="#" class="text-gray-700 hover:text-purple-600 transition-colors">Restaurants</a>
+                    <a href="#" class="text-gray-700 hover:text-purple-600 transition-colors">About</a>
+                    <button onclick="showHotelRegisterModal()" class="bg-green-600 text-white px-4 py-2 rounded-lg hover:bg-green-700 transition-colors mr-2">
+                        List Your Hotel
+                    </button>
+                    <button onclick="showLoginModal()" class="bg-purple-600 text-white px-4 py-2 rounded-lg hover:bg-purple-700 transition-colors">
+                        Sign In
+                    </button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero-gradient text-white py-20">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+            <h2 class="text-5xl font-bold mb-6">Discover Amazing Hotels & Restaurants</h2>
+            <p class="text-xl mb-8 opacity-90">Find the perfect place to stay and dine with our comprehensive booking platform</p>
+            
+            <!-- Search Bar -->
+            <div class="search-container max-w-4xl mx-auto p-6 rounded-2xl shadow-xl">
+                <div class="grid grid-cols-1 md:grid-cols-4 gap-4">
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-2">Location</label>
+                        <input type="text" id="searchLocation" placeholder="Enter city or hotel name" 
+                               class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-purple-500 focus:border-transparent">
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-2">Check-in</label>
+                        <input type="date" id="checkinDate" 
+                               class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-purple-500 focus:border-transparent">
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-2">Check-out</label>
+                        <input type="date" id="checkoutDate" 
+                               class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-purple-500 focus:border-transparent">
+                    </div>
+                    <div class="flex items-end">
+                        <button onclick="searchHotels()" class="w-full bg-purple-600 text-white py-3 px-6 rounded-lg hover:bg-purple-700 transition-colors font-semibold">
+                            🔍 Search
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Featured Hotels -->
+    <section class="py-16 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <h3 class="text-3xl font-bold text-center mb-12 text-gray-800">Featured Hotels & Restaurants</h3>
+            
+            <div id="hotelGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Hotel cards will be populated here -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Login Modal (Demo) -->
+    <div id="loginModal" class="fixed inset-0 bg-black bg-opacity-50 hidden z-50 flex items-center justify-center">
+        <div class="bg-white rounded-2xl p-8 max-w-md w-full mx-4">
+            <div class="text-center mb-6">
+                <h3 class="text-2xl font-bold text-gray-800">Sign In</h3>
+                <p class="text-red-600 text-sm mt-2">⚠️ DEMO ONLY - Not functional for security reasons</p>
+            </div>
+            
+            <form onsubmit="handleLogin(event)">
+                <div class="mb-4">
+                    <label class="block text-sm font-medium text-gray-700 mb-2">Email</label>
+                    <input type="email" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-purple-500" 
+                           placeholder="Enter your email" disabled>
+                </div>
+                
+                <div class="mb-6">
+                    <label class="block text-sm font-medium text-gray-700 mb-2">Password</label>
+                    <input type="password" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-purple-500" 
+                           placeholder="Enter your password" disabled>
+                </div>
+                
+                <button type="submit" class="w-full bg-gray-400 text-white py-3 rounded-lg font-semibold cursor-not-allowed" disabled>
+                    Sign In (Demo)
+                </button>
+                
+                <div class="mt-4 text-center">
+                    <button type="button" onclick="showAuthModal()" class="text-purple-600 hover:text-purple-700 text-sm">
+                        Use SMS/Email Authentication (Demo)
+                    </button>
+                </div>
+            </form>
+            
+            <button onclick="hideLoginModal()" class="absolute top-4 right-4 text-gray-500 hover:text-gray-700">
+                ✕
+            </button>
+        </div>
+    </div>
+
+    <!-- Authentication Modal (Demo) -->
+    <div id="authModal" class="fixed inset-0 bg-black bg-opacity-50 hidden z-50 flex items-center justify-center">
+        <div class="bg-white rounded-2xl p-8 max-w-md w-full mx-4">
+            <div class="text-center mb-6">
+                <h3 class="text-2xl font-bold text-gray-800">Two-Factor Authentication</h3>
+                <p class="text-red-600 text-sm mt-2">⚠️ DEMO ONLY - Not functional for security reasons</p>
+            </div>
+            
+            <div class="mb-4">
+                <label class="block text-sm font-medium text-gray-700 mb-2">Choose verification method:</label>
+                <div class="space-y-2">
+                    <label class="flex items-center">
+                        <input type="radio" name="authMethod" value="sms" class="mr-2" disabled>
+                        <span>📱 SMS Verification</span>
+                    </label>
+                    <label class="flex items-center">
+                        <input type="radio" name="authMethod" value="email" class="mr-2" disabled>
+                        <span>📧 Email Verification</span>
+                    </label>
+                </div>
+            </div>
+            
+            <div class="mb-6">
+                <label class="block text-sm font-medium text-gray-700 mb-2">Verification Code</label>
+                <input type="text" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-purple-500" 
+                       placeholder="Enter 6-digit code" disabled>
+            </div>
+            
+            <button class="w-full bg-gray-400 text-white py-3 rounded-lg font-semibold cursor-not-allowed mb-4" disabled>
+                Verify (Demo)
+            </button>
+            
+            <button onclick="hideAuthModal()" class="w-full bg-purple-600 text-white py-3 rounded-lg font-semibold hover:bg-purple-700">
+                Close
+            </button>
+        </div>
+    </div>
+
+    <!-- Hotel Registration Modal -->
+    <div id="hotelRegisterModal" class="fixed inset-0 bg-black bg-opacity-50 hidden z-50 flex items-center justify-center">
+        <div class="bg-white rounded-2xl max-w-4xl w-full mx-4 max-h-[90vh] overflow-y-auto">
+            <div class="p-8">
+                <div class="flex justify-between items-center mb-6">
+                    <h2 class="text-3xl font-bold text-gray-800">Register Your Hotel</h2>
+                    <button onclick="hideHotelRegisterModal()" class="text-gray-500 hover:text-gray-700 text-2xl">✕</button>
+                </div>
+                
+                <form onsubmit="handleHotelRegistration(event)" class="space-y-6">
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        <!-- Basic Information -->
+                        <div class="space-y-4">
+                            <h3 class="text-xl font-semibold text-gray-800 border-b pb-2">Basic Information</h3>
+                            
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 mb-2">Hotel Name *</label>
+                                <input type="text" id="hotelName" required class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-green-500 focus:border-transparent" placeholder="Enter hotel name">
+                            </div>
+                            
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 mb-2">Location *</label>
+                                <input type="text" id="hotelLocation" required class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-green-500 focus:border-transparent" placeholder="City, State/Country">
+                            </div>
+                            
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 mb-2">Coordinates</label>
+                                <input type="text" id="hotelCoordinates" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-green-500 focus:border-transparent" placeholder="Latitude, Longitude">
+                            </div>
+                            
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 mb-2">Description *</label>
+                                <textarea id="hotelDescription" required rows="4" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-green-500 focus:border-transparent" placeholder="Describe your hotel..."></textarea>
+                            </div>
+                        </div>
+                        
+                        <!-- Pricing & Services -->
+                        <div class="space-y-4">
+                            <h3 class="text-xl font-semibold text-gray-800 border-b pb-2">Pricing & Services</h3>
+                            
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 mb-2">Starting Room Price (per night) *</label>
+                                <div class="relative">
+                                    <span class="absolute left-3 top-3 text-gray-500">$</span>
+                                    <input type="number" id="roomPrice" required min="0" class="w-full pl-8 pr-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-green-500 focus:border-transparent" placeholder="199">
+                                </div>
+                            </div>
+                            
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 mb-2">Average Restaurant Price *</label>
+                                <div class="relative">
+                                    <span class="absolute left-3 top-3 text-gray-500">$</span>
+                                    <input type="number" id="restaurantPrice" required min="0" class="w-full pl-8 pr-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-green-500 focus:border-transparent" placeholder="65">
+                                </div>
+                            </div>
+                            
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 mb-2">Services & Amenities</label>
+                                <div class="grid grid-cols-2 gap-2 text-sm">
+                                    <label class="flex items-center"><input type="checkbox" value="Free WiFi" class="mr-2"> Free WiFi</label>
+                                    <label class="flex items-center"><input type="checkbox" value="Pool" class="mr-2"> Pool</label>
+                                    <label class="flex items-center"><input type="checkbox" value="Spa" class="mr-2"> Spa</label>
+                                    <label class="flex items-center"><input type="checkbox" value="Gym" class="mr-2"> Gym</label>
+                                    <label class="flex items-center"><input type="checkbox" value="Room Service" class="mr-2"> Room Service</label>
+                                    <label class="flex items-center"><input type="checkbox" value="Valet Parking" class="mr-2"> Valet Parking</label>
+                                    <label class="flex items-center"><input type="checkbox" value="Beach Access" class="mr-2"> Beach Access</label>
+                                    <label class="flex items-center"><input type="checkbox" value="Ski Access" class="mr-2"> Ski Access</label>
+                                    <label class="flex items-center"><input type="checkbox" value="Pet Friendly" class="mr-2"> Pet Friendly</label>
+                                    <label class="flex items-center"><input type="checkbox" value="Business Center" class="mr-2"> Business Center</label>
+                                </div>
+                            </div>
+                            
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 mb-2">Restaurant Specialties</label>
+                                <input type="text" id="specialties" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-green-500 focus:border-transparent" placeholder="e.g., Italian Cuisine, Seafood, Steakhouse">
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Room Types Section -->
+                    <div>
+                        <h3 class="text-xl font-semibold text-gray-800 border-b pb-2 mb-4">Room Types</h3>
+                        <div id="roomTypesContainer">
+                            <div class="room-type-entry bg-gray-50 p-4 rounded-lg mb-4">
+                                <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                                    <div>
+                                        <label class="block text-sm font-medium text-gray-700 mb-2">Room Type</label>
+                                        <input type="text" class="room-type-name w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-green-500" placeholder="Standard Room">
+                                    </div>
+                                    <div>
+                                        <label class="block text-sm font-medium text-gray-700 mb-2">Price per night</label>
+                                        <div class="relative">
+                                            <span class="absolute left-3 top-2 text-gray-500">$</span>
+                                            <input type="number" class="room-type-price w-full pl-8 pr-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-green-500" placeholder="199">
+                                        </div>
+                                    </div>
+                                    <div>
+                                        <label class="block text-sm font-medium text-gray-700 mb-2">Amenities</label>
+                                        <input type="text" class="room-type-amenities w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-green-500" placeholder="King Bed, City View, Free WiFi">
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <button type="button" onclick="addRoomType()" class="bg-gray-600 text-white px-4 py-2 rounded-lg hover:bg-gray-700 transition-colors">
+                            + Add Another Room Type
+                        </button>
+                    </div>
+                    
+                    <!-- Contact Information -->
+                    <div>
+                        <h3 class="text-xl font-semibold text-gray-800 border-b pb-2 mb-4">Contact Information</h3>
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 mb-2">Contact Email *</label>
+                                <input type="email" id="contactEmail" required class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-green-500 focus:border-transparent" placeholder="hotel@example.com">
+                            </div>
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 mb-2">Phone Number *</label>
+                                <input type="tel" id="contactPhone" required class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-green-500 focus:border-transparent" placeholder="+1 (555) 123-4567">
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="flex justify-end space-x-4 pt-6 border-t">
+                        <button type="button" onclick="hideHotelRegisterModal()" class="px-6 py-3 border border-gray-300 text-gray-700 rounded-lg hover:bg-gray-50 transition-colors">
+                            Cancel
+                        </button>
+                        <button type="submit" class="px-6 py-3 bg-green-600 text-white rounded-lg hover:bg-green-700 transition-colors font-semibold">
+                            Submit Registration
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Hotel Detail Modal -->
+    <div id="hotelModal" class="fixed inset-0 bg-black bg-opacity-50 hidden z-50 flex items-center justify-center">
+        <div class="bg-white rounded-2xl max-w-4xl w-full mx-4 max-h-[90vh] overflow-y-auto">
+            <div id="hotelModalContent">
+                <!-- Hotel details will be populated here -->
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Sample hotel data
+        const hotels = [
+            {
+                id: 1,
+                name: "Grand Palace Hotel",
+                location: "New York City, NY",
+                image: "🏨",
+                rating: 4.8,
+                roomPrice: 299,
+                restaurantPrice: 85,
+                services: ["Free WiFi", "Pool", "Spa", "Gym", "Room Service", "Valet Parking"],
+                description: "Luxury hotel in the heart of Manhattan with world-class dining and amenities.",
+                coordinates: "40.7589, -73.9851",
+                specialties: ["French Cuisine", "Rooftop Dining", "Wine Cellar"],
+                rooms: [
+                    { type: "Standard Room", price: 299, amenities: ["King Bed", "City View", "Free WiFi"] },
+                    { type: "Deluxe Suite", price: 499, amenities: ["Living Area", "Balcony", "Premium WiFi"] },
+                    { type: "Presidential Suite", price: 899, amenities: ["2 Bedrooms", "Butler Service", "Private Terrace"] }
+                ]
+            },
+            {
+                id: 2,
+                name: "Seaside Resort & Spa",
+                location: "Miami Beach, FL",
+                image: "🏖️",
+                rating: 4.6,
+                roomPrice: 249,
+                restaurantPrice: 65,
+                services: ["Free WiFi", "Beach Access", "Spa", "Water Sports", "Kids Club"],
+                description: "Beachfront resort with stunning ocean views and fresh seafood dining.",
+                coordinates: "25.7617, -80.1918",
+                specialties: ["Seafood", "Tropical Cocktails", "Beach BBQ"],
+                rooms: [
+                    { type: "Ocean View Room", price: 249, amenities: ["Queen Bed", "Ocean View", "Free WiFi"] },
+                    { type: "Beach Suite", price: 399, amenities: ["Direct Beach Access", "Kitchenette", "Premium WiFi"] },
+                    { type: "Penthouse", price: 699, amenities: ["Private Pool", "360° Views", "Concierge Service"] }
+                ]
+            },
+            {
+                id: 3,
+                name: "Mountain Lodge Retreat",
+                location: "Aspen, CO",
+                image: "🏔️",
+                rating: 4.7,
+                roomPrice: 199,
+                restaurantPrice: 55,
+                services: ["Free WiFi", "Ski Access", "Fireplace", "Hot Tub", "Hiking Trails"],
+                description: "Cozy mountain retreat with rustic charm and farm-to-table dining.",
+                coordinates: "39.1911, -106.8175",
+                specialties: ["Farm-to-Table", "Craft Beer", "Mountain Views"],
+                rooms: [
+                    { type: "Cabin Room", price: 199, amenities: ["Fireplace", "Mountain View", "Free WiFi"] },
+                    { type: "Lodge Suite", price: 329, amenities: ["Hot Tub", "Balcony", "Premium WiFi"] },
+                    { type: "Alpine Chalet", price: 549, amenities: ["Full Kitchen", "Private Hot Tub", "Ski-in/Ski-out"] }
+                ]
+            }
+        ];
+
+        // Initialize the page
+        function initializePage() {
+            displayHotels(hotels);
+            setDefaultDates();
+        }
+
+        // Set default check-in and check-out dates
+        function setDefaultDates() {
+            const today = new Date();
+            const tomorrow = new Date(today);
+            tomorrow.setDate(tomorrow.getDate() + 1);
+            
+            document.getElementById('checkinDate').value = today.toISOString().split('T')[0];
+            document.getElementById('checkoutDate').value = tomorrow.toISOString().split('T')[0];
+        }
+
+        // Display hotels in the grid
+        function displayHotels(hotelsToShow) {
+            const grid = document.getElementById('hotelGrid');
+            grid.innerHTML = '';
+
+            hotelsToShow.forEach(hotel => {
+                const hotelCard = `
+                    <div class="bg-white rounded-2xl shadow-lg overflow-hidden card-hover cursor-pointer" onclick="showHotelDetails(${hotel.id})">
+                        <div class="h-48 bg-gradient-to-br from-purple-400 to-blue-500 flex items-center justify-center text-6xl">
+                            ${hotel.image}
+                        </div>
+                        <div class="p-6">
+                            <div class="flex justify-between items-start mb-2">
+                                <h4 class="text-xl font-bold text-gray-800">${hotel.name}</h4>
+                                <div class="flex items-center">
+                                    <span class="text-yellow-500">⭐</span>
+                                    <span class="text-sm text-gray-600 ml-1">${hotel.rating}</span>
+                                </div>
+                            </div>
+                            <p class="text-gray-600 mb-4">📍 ${hotel.location}</p>
+                            <p class="text-gray-700 text-sm mb-4">${hotel.description}</p>
+                            
+                            <div class="flex justify-between items-center mb-4">
+                                <div>
+                                    <span class="text-2xl font-bold text-purple-600">$${hotel.roomPrice}</span>
+                                    <span class="text-gray-500 text-sm">/night</span>
+                                </div>
+                                <div>
+                                    <span class="text-lg font-semibold text-green-600">$${hotel.restaurantPrice}</span>
+                                    <span class="text-gray-500 text-sm">/meal</span>
+                                </div>
+                            </div>
+                            
+                            <div class="flex flex-wrap gap-2 mb-4">
+                                ${hotel.services.slice(0, 3).map(service => 
+                                    `<span class="bg-purple-100 text-purple-800 text-xs px-2 py-1 rounded-full">${service}</span>`
+                                ).join('')}
+                                ${hotel.services.length > 3 ? `<span class="text-gray-500 text-xs">+${hotel.services.length - 3} more</span>` : ''}
+                            </div>
+                            
+                            <button class="w-full bg-purple-600 text-white py-2 rounded-lg hover:bg-purple-700 transition-colors font-semibold">
+                                View Details & Book
+                            </button>
+                        </div>
+                    </div>
+                `;
+                grid.innerHTML += hotelCard;
+            });
+        }
+
+        // Search functionality
+        function searchHotels() {
+            const location = document.getElementById('searchLocation').value.toLowerCase();
+            const checkin = document.getElementById('checkinDate').value;
+            const checkout = document.getElementById('checkoutDate').value;
+
+            if (!location) {
+                alert('Please enter a location to search');
+                return;
+            }
+
+            const filteredHotels = hotels.filter(hotel => 
+                hotel.name.toLowerCase().includes(location) || 
+                hotel.location.toLowerCase().includes(location)
+            );
+
+            if (filteredHotels.length === 0) {
+                document.getElementById('hotelGrid').innerHTML = `
+                    <div class="col-span-full text-center py-12">
+                        <div class="text-6xl mb-4">🔍</div>
+                        <h3 class="text-2xl font-bold text-gray-800 mb-2">No hotels found</h3>
+                        <p class="text-gray-600">Try searching for "New York", "Miami", or "Aspen"</p>
+                    </div>
+                `;
+            } else {
+                displayHotels(filteredHotels);
+            }
+        }
+
+        // Show hotel details modal
+        function showHotelDetails(hotelId) {
+            const hotel = hotels.find(h => h.id === hotelId);
+            if (!hotel) return;
+
+            const modalContent = `
+                <div class="p-8">
+                    <div class="flex justify-between items-start mb-6">
+                        <div>
+                            <h2 class="text-3xl font-bold text-gray-800 mb-2">${hotel.name}</h2>
+                            <p class="text-gray-600 flex items-center">
+                                <span class="mr-2">📍</span> ${hotel.location}
+                            </p>
+                            <p class="text-gray-600 flex items-center mt-1">
+                                <span class="mr-2">🗺️</span> ${hotel.coordinates}
+                            </p>
+                        </div>
+                        <button onclick="hideHotelModal()" class="text-gray-500 hover:text-gray-700 text-2xl">✕</button>
+                    </div>
+
+                    <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+                        <!-- Hotel Info -->
+                        <div>
+                            <div class="h-64 bg-gradient-to-br from-purple-400 to-blue-500 rounded-2xl flex items-center justify-center text-8xl mb-6">
+                                ${hotel.image}
+                            </div>
+                            
+                            <div class="mb-6">
+                                <h3 class="text-xl font-bold mb-3">Description</h3>
+                                <p class="text-gray-700">${hotel.description}</p>
+                            </div>
+
+                            <div class="mb-6">
+                                <h3 class="text-xl font-bold mb-3">Services & Amenities</h3>
+                                <div class="grid grid-cols-2 gap-2">
+                                    ${hotel.services.map(service => 
+                                        `<div class="flex items-center">
+                                            <span class="text-green-500 mr-2">✓</span>
+                                            <span class="text-gray-700">${service}</span>
+                                        </div>`
+                                    ).join('')}
+                                </div>
+                            </div>
+
+                            <div class="mb-6">
+                                <h3 class="text-xl font-bold mb-3">Restaurant Specialties</h3>
+                                <div class="flex flex-wrap gap-2">
+                                    ${hotel.specialties.map(specialty => 
+                                        `<span class="bg-green-100 text-green-800 px-3 py-1 rounded-full text-sm">${specialty}</span>`
+                                    ).join('')}
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Booking Section -->
+                        <div>
+                            <div class="bg-gray-50 rounded-2xl p-6 mb-6">
+                                <h3 class="text-xl font-bold mb-4">Room Options</h3>
+                                ${hotel.rooms.map(room => `
+                                    <div class="bg-white rounded-lg p-4 mb-4 border border-gray-200">
+                                        <div class="flex justify-between items-start mb-2">
+                                            <h4 class="font-semibold text-gray-800">${room.type}</h4>
+                                            <div class="text-right">
+                                                <span class="text-2xl font-bold text-purple-600">$${room.price}</span>
+                                                <span class="text-gray-500 text-sm block">/night</span>
+                                            </div>
+                                        </div>
+                                        <div class="text-sm text-gray-600 mb-3">
+                                            ${room.amenities.join(' • ')}
+                                        </div>
+                                        <button onclick="bookRoom('${room.type}', ${room.price})" class="w-full bg-purple-600 text-white py-2 rounded-lg hover:bg-purple-700 transition-colors text-sm font-semibold">
+                                            Book This Room
+                                        </button>
+                                    </div>
+                                `).join('')}
+                            </div>
+
+                            <div class="bg-gray-50 rounded-2xl p-6">
+                                <h3 class="text-xl font-bold mb-4">Restaurant Pricing</h3>
+                                <div class="bg-white rounded-lg p-4 border border-gray-200">
+                                    <div class="flex justify-between items-center mb-3">
+                                        <span class="font-semibold">Average Meal Price</span>
+                                        <span class="text-2xl font-bold text-green-600">$${hotel.restaurantPrice}</span>
+                                    </div>
+                                    <p class="text-sm text-gray-600 mb-3">Includes appetizer, main course, and dessert</p>
+                                    <button onclick="bookTable()" class="w-full bg-green-600 text-white py-2 rounded-lg hover:bg-green-700 transition-colors font-semibold">
+                                        Reserve Table
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            `;
+
+            document.getElementById('hotelModalContent').innerHTML = modalContent;
+            document.getElementById('hotelModal').classList.remove('hidden');
+        }
+
+        // Booking functions
+        function bookRoom(roomType, price) {
+            alert(`Room booking initiated!\n\nRoom: ${roomType}\nPrice: $${price}/night\n\nIn a real application, this would redirect to a secure booking system.`);
+        }
+
+        function bookTable() {
+            alert('Table reservation initiated!\n\nIn a real application, this would open a reservation system with available time slots.');
+        }
+
+        // Hotel Registration Functions
+        function showHotelRegisterModal() {
+            document.getElementById('hotelRegisterModal').classList.remove('hidden');
+        }
+
+        function hideHotelRegisterModal() {
+            document.getElementById('hotelRegisterModal').classList.add('hidden');
+        }
+
+        function addRoomType() {
+            const container = document.getElementById('roomTypesContainer');
+            const roomTypeEntry = document.createElement('div');
+            roomTypeEntry.className = 'room-type-entry bg-gray-50 p-4 rounded-lg mb-4';
+            roomTypeEntry.innerHTML = `
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-2">Room Type</label>
+                        <input type="text" class="room-type-name w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-green-500" placeholder="Deluxe Suite">
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-2">Price per night</label>
+                        <div class="relative">
+                            <span class="absolute left-3 top-2 text-gray-500">$</span>
+                            <input type="number" class="room-type-price w-full pl-8 pr-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-green-500" placeholder="299">
+                        </div>
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-2">Amenities</label>
+                        <input type="text" class="room-type-amenities w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-green-500" placeholder="Living Area, Balcony, Premium WiFi">
+                    </div>
+                </div>
+                <button type="button" onclick="removeRoomType(this)" class="mt-2 text-red-600 hover:text-red-800 text-sm">
+                    Remove Room Type
+                </button>
+            `;
+            container.appendChild(roomTypeEntry);
+        }
+
+        function removeRoomType(button) {
+            button.closest('.room-type-entry').remove();
+        }
+
+        function handleHotelRegistration(event) {
+            event.preventDefault();
+            
+            // Collect form data
+            const formData = {
+                name: document.getElementById('hotelName').value,
+                location: document.getElementById('hotelLocation').value,
+                coordinates: document.getElementById('hotelCoordinates').value,
+                description: document.getElementById('hotelDescription').value,
+                roomPrice: parseInt(document.getElementById('roomPrice').value),
+                restaurantPrice: parseInt(document.getElementById('restaurantPrice').value),
+                contactEmail: document.getElementById('contactEmail').value,
+                contactPhone: document.getElementById('contactPhone').value,
+                specialties: document.getElementById('specialties').value.split(',').map(s => s.trim()).filter(s => s),
+                services: [],
+                rooms: []
+            };
+
+            // Collect selected services
+            const serviceCheckboxes = document.querySelectorAll('input[type="checkbox"]:checked');
+            serviceCheckboxes.forEach(checkbox => {
+                formData.services.push(checkbox.value);
+            });
+
+            // Collect room types
+            const roomEntries = document.querySelectorAll('.room-type-entry');
+            roomEntries.forEach(entry => {
+                const name = entry.querySelector('.room-type-name').value;
+                const price = entry.querySelector('.room-type-price').value;
+                const amenities = entry.querySelector('.room-type-amenities').value;
+                
+                if (name && price) {
+                    formData.rooms.push({
+                        type: name,
+                        price: parseInt(price),
+                        amenities: amenities.split(',').map(a => a.trim()).filter(a => a)
+                    });
+                }
+            });
+
+            // Create new hotel object
+            const newHotel = {
+                id: hotels.length + 1,
+                name: formData.name,
+                location: formData.location,
+                image: "🏨", // Default emoji
+                rating: 4.0, // Default rating for new hotels
+                roomPrice: formData.roomPrice,
+                restaurantPrice: formData.restaurantPrice,
+                services: formData.services,
+                description: formData.description,
+                coordinates: formData.coordinates || "Coordinates not provided",
+                specialties: formData.specialties.length > 0 ? formData.specialties : ["Various Cuisines"],
+                rooms: formData.rooms.length > 0 ? formData.rooms : [
+                    { type: "Standard Room", price: formData.roomPrice, amenities: ["Basic Amenities"] }
+                ]
+            };
+
+            // Add to hotels array
+            hotels.push(newHotel);
+            
+            // Refresh the display
+            displayHotels(hotels);
+            
+            // Show success message
+            alert(`🎉 Hotel Registration Successful!\n\nYour hotel "${formData.name}" has been added to our platform!\n\nIn a real application, this would be reviewed by our team before going live.`);
+            
+            // Hide modal and reset form
+            hideHotelRegisterModal();
+            document.querySelector('#hotelRegisterModal form').reset();
+            
+            // Reset room types to just one
+            const container = document.getElementById('roomTypesContainer');
+            container.innerHTML = `
+                <div class="room-type-entry bg-gray-50 p-4 rounded-lg mb-4">
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-2">Room Type</label>
+                            <input type="text" class="room-type-name w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-green-500" placeholder="Standard Room">
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-2">Price per night</label>
+                            <div class="relative">
+                                <span class="absolute left-3 top-2 text-gray-500">$</span>
+                                <input type="number" class="room-type-price w-full pl-8 pr-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-green-500" placeholder="199">
+                            </div>
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-2">Amenities</label>
+                            <input type="text" class="room-type-amenities w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-green-500" placeholder="King Bed, City View, Free WiFi">
+                        </div>
+                    </div>
+                </div>
+            `;
+        }
+
+        // Modal functions
+        function showLoginModal() {
+            document.getElementById('loginModal').classList.remove('hidden');
+        }
+
+        function hideLoginModal() {
+            document.getElementById('loginModal').classList.add('hidden');
+        }
+
+        function showAuthModal() {
+            hideLoginModal();
+            document.getElementById('authModal').classList.remove('hidden');
+        }
+
+        function hideAuthModal() {
+            document.getElementById('authModal').classList.add('hidden');
+        }
+
+        function hideHotelModal() {
+            document.getElementById('hotelModal').classList.add('hidden');
+        }
+
+        function handleLogin(event) {
+            event.preventDefault();
+            alert('Login functionality is disabled in this demo for security reasons.');
+        }
+
+        // Initialize the page when loaded
+        document.addEventListener('DOMContentLoaded', initializePage);
+
+        // Allow Enter key to trigger search
+        document.addEventListener('keypress', function(event) {
+            if (event.key === 'Enter' && event.target.id === 'searchLocation') {
+                searchHotels();
+            }
+        });
+    </script>
+<script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'98212b82c16406f7',t:'MTc1ODM2OTcwNS4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
